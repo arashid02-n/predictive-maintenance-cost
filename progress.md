@@ -9,6 +9,23 @@ The project's memory. Read this first; it should be enough to continue with no o
 - **Waiting on:** Stats teammate to confirm the step 1 corrections.
 - **Blockers:** none.
 
+## Next step in detail: step 2 (EDA and data quality)
+
+Kick-off message sent to the group on 2026-12-20. Owner writes all code; Stats writes interpretation and report section 4. Course brief: the schedule PDF in the project folder (git-ignored), step 2.
+
+**Code (owner), notebook `notebooks/02_eda.ipynb`, figures `figures/02_*.png`:**
+1. Descriptive statistics of numeric features by class: mean, median, std, quartiles, skewness.
+2. Data quality: missing values, duplicates, IQR outliers (report only, do not remove).
+3. Label consistency: the 27 rows (18 `RNF=1` with target 0; 9 failures with no mode flag).
+4. At least 6 charts: (1) target class balance; (2) histogram/box plot of each numeric feature by class; (3) correlation heatmap; (4) torque vs. rotational speed coloured by failure; (5) failure rate by tool wear; (6) failure rate by product type L/M/H.
+5. Send figures and tables to Stats.
+
+**Stats:** 2–3 sentences under each chart ("what we see" / "what it means for modelling"), interpretation of the descriptive table, outlier and label-inconsistency text for "data limitations", report section 4 (`04_eda.docx`) with the descriptive table.
+
+**Done when:** notebook runs top to bottom in CI, 6+ charts saved, section 4 written.
+
+**State on 2026-12-20:** not started; owner approval needed before writing the notebook.
+
 ## Steps
 
 A step is done only when its code, figures **and report section(s)** are ready (see CLAUDE.md). Report sections follow the course's 11-section template.
