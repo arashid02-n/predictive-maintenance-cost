@@ -36,6 +36,7 @@ A step is done only when its code, figures **and report section(s)** are ready (
 | 2026-12-20 | Shared logic in `src/pm/` with pytest + CI, beyond the brief's folder list | Reproducibility and code quality |
 | 2026-12-20 | Raw CSV committed to the repo | CC BY 4.0 allows it; clone-and-run without a download step |
 | 2026-12-20 | Course schedule PDF kept outside the repo | Internal course document; repo is public |
+| 2026-12-20 | All Python code (every step) is written by the repo owner (CS); Stats group does interpretation and report text | Stats teammates do not write code; keeps one consistent codebase |
 | 2026-12-20 | Report written step by step (each step writes its sections), not all in step 8 | Sections are written while the work is fresh; week 5 stays a real buffer |
 | 2026-12-20 | Report and slides in Word, Persian, one file per section, in git-ignored `report/` and `slides/` | Report is for the course exam only, not the portfolio; teammates use Word; separate files avoid edit conflicts |
 
