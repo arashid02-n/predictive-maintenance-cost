@@ -21,3 +21,7 @@ venv/
 
 # Course documents that must stay out of the public repo
 /برنامه-زمان‌بندی-پروژه.pdf
+
+# Course report and slides (Persian, exam only): kept locally, not part of the public repo
+/report/
+/slides/

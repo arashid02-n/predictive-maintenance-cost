@@ -48,9 +48,9 @@ src/pm/          shared code: configuration, data loading, pipeline
 notebooks/       one notebook per step, numbered (00_template, 02_eda, ...)
 tests/           automated checks, run in CI
 figures/         generated charts, numbered by step
-report/          course report
-slides/          defence slides
 ```
+
+The course report and defence slides are written in Persian and kept outside this repository.
 
 ## Data
 

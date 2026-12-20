@@ -10,18 +10,20 @@ The project's memory. Read this first; it should be enough to continue with no o
 
 ## Steps
 
-| Step | Week | Topic | Owner | Status |
-|---|---|---|---|---|
-| 0 | 1 | Setup and data download | CS | done |
-| 1 | 1 | Problem and data dictionary | Stats | received, to review |
-| 2 | 2 | EDA and data quality (≥ 6 charts) | Stats | not started |
-| 3 | 2 | Preprocessing, feature engineering, split | CS | not started |
-| 4 | 3 | Baseline + RF + LightGBM, tuning (5-fold CV) | CS | not started |
-| 5 | 3 | Challenge 1: class imbalance | CS (run), Stats (analysis) | not started |
-| 6 | 4 | Challenge 2: feature importance | Stats | not started |
-| 7 | 4 | Final test, error and cost analysis | Stats (CS runs code) | not started |
-| 8 | 5 | Report | shared | not started |
-| 9 | 5 | Slides and defence | shared | not started |
+A step is done only when its code, figures **and report section(s)** are ready (see CLAUDE.md). Report sections follow the course's 11-section template.
+
+| Step | Week | Topic | Owner | Report sections | Status |
+|---|---|---|---|---|---|
+| 0 | 1 | Setup and data download | CS | none | done |
+| 1 | 1 | Problem and data dictionary | Stats | 2, 3 | received, to review |
+| 2 | 2 | EDA and data quality (≥ 6 charts) | Stats | 4 | not started |
+| 3 | 2 | Preprocessing, feature engineering, split | CS | 5, 6 | not started |
+| 4 | 3 | Baseline + RF + LightGBM, tuning (5-fold CV) | CS | 7 | not started |
+| 5 | 3 | Challenge 1: class imbalance | CS (run), Stats (analysis) | 8a | not started |
+| 6 | 4 | Challenge 2: feature importance | Stats | 8b | not started |
+| 7 | 4 | Final test, error and cost analysis | Stats (CS runs code) | 9, 10 | not started |
+| 8 | 5 | Summary, merge and final edit of the report | shared | 1 (+ 11 collected along the way) | not started |
+| 9 | 5 | Slides and defence | shared | none | not started |
 
 ## Decisions
 
@@ -33,6 +35,8 @@ The project's memory. Read this first; it should be enough to continue with no o
 | 2026-12-20 | Shared logic in `src/pm/` with pytest + CI, beyond the brief's folder list | Reproducibility and code quality |
 | 2026-12-20 | Raw CSV committed to the repo | CC BY 4.0 allows it; clone-and-run without a download step |
 | 2026-12-20 | Course schedule PDF kept outside the repo | Internal course document; repo is public |
+| 2026-12-20 | Report written step by step (each step writes its sections), not all in step 8 | Sections are written while the work is fresh; week 5 stays a real buffer |
+| 2026-12-20 | Report and slides in Word, Persian, one file per section, in git-ignored `report/` and `slides/` | Report is for the course exam only, not the portfolio; teammates use Word; separate files avoid edit conflicts |
 
 ## Log
 
@@ -44,3 +48,7 @@ The project's memory. Read this first; it should be enough to continue with no o
 - Pinned dependencies in `requirements.txt` (Python 3.12).
 - Added `notebooks/00_template.ipynb`; it runs top to bottom.
 - Wrote README, ARCHITECTURE, CLAUDE and this file.
+
+### 2026-12-20 · Report plan
+- Report sections are now part of each step's definition of done; mapping added to the steps table.
+- `report/` and `slides/` removed from the repo and git-ignored; they exist only locally (`report/sections/` created, empty).

@@ -61,8 +61,8 @@ These are the project's hard invariants. Each one should be enforced in code, no
 |---|---|---|
 | Notebooks | `notebooks/` | `NN_topic.ipynb`, `NN` = step number (e.g. `02_eda.ipynb`) |
 | Figures | `figures/` | `NN_short_name.png` (e.g. `02_class_balance.png`) |
-| Report | `report/` | Word + PDF |
-| Slides | `slides/` | PowerPoint or PDF |
+
+The course report (Persian, Word) and slides live in local `report/` and `slides/` folders, which are git-ignored. Figures are shared: the report embeds them from `figures/`.
 
 ## Technology
 
