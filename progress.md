@@ -4,8 +4,9 @@ The project's memory. Read this first; it should be enough to continue with no o
 
 ## Current status
 
-- **Done:** step 0 (repository, data, environment, docs, CI).
-- **Next:** review the step 1 deliverables (data dictionary, excluded columns, problem statement) sent by the statistics group.
+- **Done:** step 0 (repository, data, environment, docs, CI); step 1 (reviewed, corrected, report sections 2–3 written).
+- **Next:** step 2, EDA and data quality (Stats). Include the moved label-consistency analysis (27 rows) and IQR outliers.
+- **Waiting on:** Stats teammate to confirm the step 1 corrections.
 - **Blockers:** none.
 
 ## Steps
@@ -15,7 +16,7 @@ A step is done only when its code, figures **and report section(s)** are ready (
 | Step | Week | Topic | Owner | Report sections | Status |
 |---|---|---|---|---|---|
 | 0 | 1 | Setup and data download | CS | none | done |
-| 1 | 1 | Problem and data dictionary | Stats | 2, 3 | received, to review |
+| 1 | 1 | Problem and data dictionary | Stats | 2, 3 | done |
 | 2 | 2 | EDA and data quality (≥ 6 charts) | Stats | 4 | not started |
 | 3 | 2 | Preprocessing, feature engineering, split | CS | 5, 6 | not started |
 | 4 | 3 | Baseline + RF + LightGBM, tuning (5-fold CV) | CS | 7 | not started |
@@ -52,3 +53,9 @@ A step is done only when its code, figures **and report section(s)** are ready (
 ### 2026-12-20 · Report plan
 - Report sections are now part of each step's definition of done; mapping added to the steps table.
 - `report/` and `slides/` removed from the repo and git-ignored; they exist only locally (`report/sections/` created, empty).
+
+### 2026-12-20 · Step 1
+- Reviewed the Stats group's step 1 text; all numbers verified against the data (10,000 × 14, 339 failures, 27 label inconsistencies, 7 excluded columns).
+- Corrections applied while writing report sections 2, 3 and 11 (local Word files): independence stated as an assumption, explicit leakage reason (target is defined from the flags), "no unit" for binary columns, `Type` = quality variant with real shares 60/30/10, text restructured into sections 2–3, references added.
+- Label-consistency details moved to step 2 (brief places them there).
+- Repo: data dictionary and known data issues in `data/README.md`; modelling assumptions in `ARCHITECTURE.md`; 2 new tests (label inconsistencies, Product ID) → 10 tests.

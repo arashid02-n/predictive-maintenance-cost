@@ -55,6 +55,11 @@ These are the project's hard invariants. Each one should be enforced in code, no
 | The test set is used exactly once, in step 7 | split produced in one place (planned, step 3) |
 | All randomness uses seed 42 | `config.SEED` |
 
+## Modelling assumptions
+
+- **Independent rows.** Rows are ordered by `UDI` and some features carry over between rows (air temperature drifts slowly; tool wear accumulates until a tool change). The brief's random stratified split treats rows as independent; this is a stated limitation, not a verified property. Details: `data/README.md`.
+- **Labels as published.** The 27 rows where the target and failure-mode flags disagree are kept unchanged.
+
 ## Outputs and naming
 
 | Output | Location | Naming |
