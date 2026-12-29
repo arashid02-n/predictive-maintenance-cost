@@ -6,7 +6,7 @@ Predicting machine failures on the [AI4I 2020](https://archive.ics.uci.edu/datas
 
 Team project for the Data Mining course (Ferdowsi University of Mashhad), built by a statistics group and a computer science group.
 
-> **Status:** step 0 of 9 complete (repository, data, environment). See [progress.md](progress.md).
+> **Status:** steps 0–4 of 9 complete (data, EDA, preprocessing pipeline, tuned models). See [progress.md](progress.md).
 
 ## The problem
 

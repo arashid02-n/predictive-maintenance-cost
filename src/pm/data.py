@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 
 import pandas as pd
+from sklearn.model_selection import train_test_split
 
 from pm import config
 
@@ -45,3 +46,25 @@ def load_raw(path: Path = config.RAW_CSV, verify: bool = True) -> pd.DataFrame:
 def split_xy(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     """Return model features and target, dropping identifier and leakage columns."""
     return df[config.FEATURES].copy(), df[config.TARGET].copy()
+
+
+def _split(df: pd.DataFrame):
+    """The project's only train/test split: stratified 80/20 with the fixed seed."""
+    X, y = split_xy(df)
+    return train_test_split(X, y, test_size=config.TEST_SIZE, stratify=y, random_state=config.SEED)
+
+
+def load_train() -> tuple[pd.DataFrame, pd.Series]:
+    """Training features and target (80%). Use this for everything before step 7."""
+    X_train, _, y_train, _ = _split(load_raw())
+    return X_train, y_train
+
+
+def load_test(final_evaluation: bool = False) -> tuple[pd.DataFrame, pd.Series]:
+    """Test features and target (20%), locked until the single final evaluation in step 7."""
+    if not final_evaluation:
+        raise PermissionError(
+            "The test set is locked until step 7. Pass final_evaluation=True only for the final evaluation."
+        )
+    _, X_test, _, y_test = _split(load_raw())
+    return X_test, y_test
