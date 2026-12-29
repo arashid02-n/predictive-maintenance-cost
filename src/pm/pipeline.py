@@ -4,6 +4,7 @@ Everything that learns from data sits inside one Pipeline, so in cross-validatio
 it is fitted on the training folds only.
 """
 
+from imblearn.over_sampling import SMOTE
 from imblearn.pipeline import Pipeline
 from lightgbm import LGBMClassifier
 from sklearn.compose import ColumnTransformer
@@ -88,3 +89,26 @@ PARAM_GRIDS = {
         "model__min_child_samples": [10, 30],
     },
 }
+
+# Configurations selected in step 4 on the "raw + engineered" features (notebook 04).
+SELECTED_PARAMS = {
+    "Random forest": {"max_depth": 10, "max_features": 0.7},
+    "LightGBM": {"n_estimators": 50, "learning_rate": 0.1, "num_leaves": 15, "min_child_samples": 30},
+}
+
+# Step 5: ways to handle class imbalance.
+NO_CORRECTION = "no correction"
+CLASS_WEIGHT = "class_weight"
+SMOTE_CASE = "SMOTE"
+IMBALANCE_CASES = [NO_CORRECTION, CLASS_WEIGHT, SMOTE_CASE]
+
+
+def build_imbalance_pipeline(model_name: str, case: str) -> Pipeline:
+    """Selected step 4 model with one imbalance treatment; everything else is identical."""
+    if case not in IMBALANCE_CASES:
+        raise ValueError(f"case must be one of {IMBALANCE_CASES}, got {case!r}")
+    model = make_models()[model_name].set_params(**SELECTED_PARAMS[model_name])
+    if case == CLASS_WEIGHT:
+        model.set_params(class_weight="balanced")
+    sampler = SMOTE(random_state=config.SEED) if case == SMOTE_CASE else None
+    return build_pipeline(model, ENGINEERED, sampler)

@@ -1,8 +1,10 @@
-"""Cross-validated tuning and comparison of models on the training set (step 4)."""
+"""Cross-validated tuning and comparison of models on the training set (steps 4 and 5)."""
 
+import numpy as np
 import pandas as pd
+from scipy import stats
 from sklearn.metrics import make_scorer, precision_score
-from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_validate
 
 from pm import config
 from pm.pipeline import build_pipeline
@@ -52,3 +54,36 @@ def fold_scores(search: GridSearchCV) -> pd.DataFrame:
 def summarise(folds: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     """Mean and sample standard deviation over folds, for each group in ``by``."""
     return folds.groupby(by, sort=False)[list(SCORING)].agg(["mean", "std"])
+
+
+def cross_validated_run(pipeline, X, y, n_jobs: int = 2) -> tuple[pd.DataFrame, pd.Series]:
+    """Per-fold scores and out-of-fold failure probabilities from the same five fits."""
+    cv = make_cv()
+    result = cross_validate(
+        pipeline, X, y, cv=cv, scoring=SCORING, n_jobs=n_jobs, return_estimator=True, error_score="raise"
+    )
+    folds = pd.DataFrame(
+        {metric: result[f"test_{metric}"] for metric in SCORING},
+        index=pd.RangeIndex(1, cv.get_n_splits() + 1, name="fold"),
+    )
+    proba = pd.Series(np.nan, index=X.index, name="failure probability")
+    for fitted, (_, rows) in zip(result["estimator"], cv.split(X, y)):
+        proba.iloc[rows] = fitted.predict_proba(X.iloc[rows])[:, 1]
+    return folds, proba
+
+
+def paired_t_test(a: pd.Series, b: pd.Series, confidence: float = 0.95) -> dict:
+    """Two-sided paired t-test of ``a - b`` over the folds (df = folds - 1)."""
+    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    n = len(d)
+    test = stats.ttest_rel(a, b)
+    half = stats.t.ppf((1 + confidence) / 2, n - 1) * d.std(ddof=1) / np.sqrt(n)
+    return {
+        "mean difference": d.mean(),
+        "SD of differences": d.std(ddof=1),
+        "t": float(test.statistic),
+        "df": n - 1,
+        "p": float(test.pvalue),
+        "CI low": d.mean() - half,
+        "CI high": d.mean() + half,
+    }

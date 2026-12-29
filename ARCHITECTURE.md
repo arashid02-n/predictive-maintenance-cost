@@ -16,7 +16,7 @@ X (6 features), y (Machine failure)
    ├──────────────────────────────► test set: LOCKED until step 7
    ▼
 train set
-   │  imblearn Pipeline, fitted inside each CV fold                      [implemented; SMOTE used from step 5]
+   │  imblearn Pipeline, fitted inside each CV fold                      [implemented]
    │    1. feature engineering (power, temperature difference)
    │    2. one-hot encode Type, standardise numeric features
    │    3. SMOTE (optional; training folds only)
@@ -39,8 +39,8 @@ threshold vs. total maintenance cost → recommended threshold            [plann
 | `pm.data` | Load and verify raw data; split features/target; the only train/test split (`load_train`, locked `load_test`) | all notebooks | implemented |
 | `pm.eda` | Descriptive statistics by class, data quality, IQR outliers, label inconsistencies, failure rate by group | step 2 | implemented |
 | `pm.features` | Engineered features as a scikit-learn transformer | step 3 | implemented |
-| `pm.pipeline` | Build the preprocessing + (SMOTE) + model pipeline; models and hyperparameter grids | steps 3–7 | implemented |
-| `pm.evaluation` | Fixed CV folds, scoring, grid search, fold scores (implemented); statistical tests and cost curve (planned, steps 5–7) | steps 4–7 | partly implemented |
+| `pm.pipeline` | Build the preprocessing + (SMOTE) + model pipeline; models, hyperparameter grids, selected configurations, imbalance cases | steps 3–7 | implemented |
+| `pm.evaluation` | Fixed CV folds, scoring, grid search, fold scores, out-of-fold probabilities, paired t-test (implemented); McNemar test and cost curve (planned, step 7) | steps 4–7 | partly implemented |
 
 Notebooks contain analysis and narrative; reusable logic lives in `src/pm/` and is covered by tests.
 

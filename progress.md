@@ -5,16 +5,15 @@ The project's memory. Read this first; it should be enough to continue with no o
 ## Current status
 
 - **Done:** steps 0–4. Report sections 2–7 written, references 1–7 collected.
-- **Next:** step 5, class imbalance (not started; waiting for the owner).
-- **Waiting on:** Stats teammate to confirm the step 1 corrections.
+- **In progress:** step 5, class imbalance. Code, figures and hand-off PDF done; waiting for Stats to write report section 8a.
+- **Waiting on:** Stats: report section 8a; confirmation of the step 1 corrections.
 - **Blockers:** none.
 
-## Next step in detail: step 5 (challenge 1, class imbalance)
+## Next step in detail: close step 5 (challenge 1, class imbalance)
 
-- Run three cases for random forest and LightGBM on the **raw + engineered** features: no correction, `class_weight`, SMOTE inside the pipeline (`build_pipeline(..., sampler=SMOTE(...))` is ready and tested).
-- Same folds (`evaluation.make_cv`), training set only. Report precision, recall and F1 of the failure class, plus precision–recall curves.
-- Paired t-test on the five fold scores; Stats interprets and writes section 8a.
-- Selected step 4 configurations: random forest `max_depth=10, max_features=0.7`; LightGBM `n_estimators=50, learning_rate=0.1, num_leaves=15, min_child_samples=30`.
+- Stats writes section 8a (`08a_imbalance.docx`) from local `report/handoff/05_imbalance_for_stats.pdf`; instructions in `report/handoff/05_message_for_stats.txt`.
+- When it arrives: check every number against `notebooks/05_imbalance.ipynb`, save it in `report/sections/`, mark step 5 done.
+- Then step 6 (feature importance).
 
 ## Steps
 
@@ -27,7 +26,7 @@ A step is done only when its code, figures **and report section(s)** are ready (
 | 2 | 2 | EDA and data quality (≥ 6 charts) | Stats | 4 | done |
 | 3 | 2 | Preprocessing, feature engineering, split | CS | 5, 6 | done |
 | 4 | 3 | Baseline + RF + LightGBM, tuning (5-fold CV) | CS | 7 | done |
-| 5 | 3 | Challenge 1: class imbalance | CS (run), Stats (analysis) | 8a | not started |
+| 5 | 3 | Challenge 1: class imbalance | CS (run), Stats (analysis) | 8a | code done; section 8a pending |
 | 6 | 4 | Challenge 2: feature importance | Stats | 8b | not started |
 | 7 | 4 | Final test, error and cost analysis | Stats (CS runs code) | 9, 10 | not started |
 | 8 | 5 | Summary, merge and final edit of the report | shared | 1 (+ 11 collected along the way) | not started |
@@ -91,3 +90,10 @@ A step is done only when its code, figures **and report section(s)** are ready (
 - CV F1, raw → raw + engineered: logistic regression 0.330 → 0.409; random forest 0.774 → 0.848; LightGBM 0.761 → 0.828. Always healthy: accuracy 0.966, recall 0.
 - Random forest beats LightGBM in all five folds, but by only 0.020 on average, less than one SD; both go forward. Test set not used.
 - The step 4 notebook takes about 4 minutes on a busy 2-core machine.
+
+### 2026-12-29 · Step 5 (code)
+- `pm.pipeline.build_imbalance_pipeline` (no correction, `class_weight`, SMOTE), `pm.evaluation.cross_validated_run` and `paired_t_test`; 6 new tests → 38 tests.
+- `notebooks/05_imbalance.ipynb`, 2 figures (`05_*.png`), hand-off PDF (11 pages, local).
+- CV recall / precision / F1. Random forest: none 0.756 / 0.968 / 0.848; class_weight 0.808 / 0.663 / 0.726; SMOTE 0.812 / 0.538 / 0.646. LightGBM: none 0.745 / 0.936 / 0.828; class_weight 0.852 / 0.522 / 0.647; SMOTE 0.867 / 0.478 / 0.616.
+- Both corrections lower F1 significantly for both models (Holm p ≤ 0.010). The recall gains are not significant after Holm correction. Neither correction raises PR-AUC.
+- Hyperparameters were tuned without correction, which may favour that case (stated limitation).
